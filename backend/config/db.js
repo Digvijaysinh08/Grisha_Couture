@@ -1,10 +1,6 @@
 const mongoose = require('mongoose');
 const dns = require('dns');
 
-// Fix for a known Node.js + Windows issue where Node's internal DNS resolver
-// (c-ares) fails to resolve MongoDB Atlas's `mongodb+srv://` SRV records even
-// though the OS resolver works fine (querySrv ECONNREFUSED). Forcing Node to
-// query Google's public DNS directly works around it.
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const connectDB = async () => {
